@@ -1,0 +1,24 @@
+<?php
+
+use Illuminate\Database\Migrations\Migration;
+use Illuminate\Database\Schema\Blueprint;
+use Illuminate\Support\Facades\Schema;
+
+return new class extends Migration
+{
+    public function up(): void
+    {
+        Schema::create('room_images', function (Blueprint $table) {
+            $table->id();
+            // Menyambungkan foto ini dengan tempat/kamar yang mana
+            $table->foreignId('room_id')->constrained()->cascadeOnDelete();
+            $table->string('gambar'); // Lokasi file foto disimpan
+            $table->timestamps();
+        });
+    }
+
+    public function down(): void
+    {
+        Schema::dropIfExists('room_images');
+    }
+};
